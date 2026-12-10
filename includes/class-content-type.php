@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace PRC\Platform\Social_Builder;
 
+use PRC\Primitives\REST_Privacy\Private_Posts_Controller;
+
 /**
  * Social Builder content type.
  *
@@ -93,20 +95,21 @@ class Content_Type {
 	 */
 	public function register_post_type(): void {
 		$args = array(
-			'labels'             => $this->get_labels(),
-			'public'             => false,
-			'publicly_queryable' => false,
-			'show_ui'            => true,
-			'show_in_menu'       => true,
-			'show_in_rest'       => true,
-			'menu_icon'          => 'dashicons-share',
-			'supports'           => array( 'title', 'editor', 'author', 'revisions', 'custom-fields', 'prc-publish-workflows' ),
-			'has_archive'        => false,
-			'rewrite'            => false,
-			'template'           => array(
+			'labels'                => $this->get_labels(),
+			'public'                => false,
+			'publicly_queryable'    => false,
+			'show_ui'               => true,
+			'show_in_menu'          => true,
+			'show_in_rest'          => true,
+			'rest_controller_class' => Private_Posts_Controller::class,
+			'menu_icon'             => 'dashicons-share',
+			'supports'              => array( 'title', 'editor', 'author', 'revisions', 'custom-fields', 'prc-publish-workflows' ),
+			'has_archive'           => false,
+			'rewrite'               => false,
+			'template'              => array(
 				array( 'prc-social/container', array( 'platform' => 'twitter' ) ),
 			),
-			'template_lock'      => false,
+			'template_lock'         => false,
 		);
 		register_post_type( self::$post_type, $args );
 		add_post_type_support( self::$post_type, 'editor', array( 'notes' => true ) );
@@ -140,8 +143,9 @@ class Content_Type {
 				'single'        => true,
 				'show_in_rest'  => array(
 					'schema' => array(
-						'type'  => 'array',
-						'items' => array( 'type' => 'string' ),
+						'type'    => 'array',
+						'items'   => array( 'type' => 'string' ),
+						'context' => array( 'edit' ),
 					),
 				),
 				'default'       => array(),
@@ -159,8 +163,9 @@ class Content_Type {
 				'single'        => true,
 				'show_in_rest'  => array(
 					'schema' => array(
-						'type'  => 'array',
-						'items' => array( 'type' => 'string' ),
+						'type'    => 'array',
+						'items'   => array( 'type' => 'string' ),
+						'context' => array( 'edit' ),
 					),
 				),
 				'default'       => array(),
